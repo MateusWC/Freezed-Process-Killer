@@ -1,0 +1,23 @@
+<Application x:Class="FreezedProcessKiller.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:infra="clr-namespace:FreezedProcessKiller.Infrastructure"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Palette.Light.xaml" />
+                <ResourceDictionary Source="Themes/Controls.xaml" />
+                <ResourceDictionary Source="Themes/Icons.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+            <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+
+            <infra:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+            <infra:BoolToVisibilityConverter x:Key="InverseBoolToVisibility" Invert="True" />
+            <infra:EmptyStringToVisibilityConverter x:Key="EmptyStringToVisibility" />
+            <infra:EmptyStringToVisibilityConverter x:Key="NonEmptyStringToVisibility" Invert="True" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

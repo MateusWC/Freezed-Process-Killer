@@ -1,0 +1,35 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+publish/
+artifacts/
+TestResults/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Rider / VS Code
+.idea/
+*.sln.iml
+.vscode/
+
+# Logs and crash dumps
+*.log
+*.dmp
+error.log
+
+# Local scratch files
+*.tmp
+*.bak
+*.cache
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

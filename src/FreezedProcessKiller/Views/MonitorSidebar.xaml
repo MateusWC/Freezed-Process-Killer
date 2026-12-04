@@ -1,0 +1,194 @@
+<UserControl x:Class="FreezedProcessKiller.Views.MonitorSidebar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  Padding="0,0,4,0">
+        <StackPanel>
+
+            <!-- Target process -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionLabel}" Text="TARGET PROCESS" />
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox x:Name="TargetTextBox"
+                                 Style="{StaticResource InputTextBox}"
+                                 Text="{Binding TargetProcess, UpdateSourceTrigger=PropertyChanged}"
+                                 IsEnabled="{Binding CanEditInputs}"
+                                 ToolTip="Process name (chrome) or PID (4820)">
+                            <TextBox.InputBindings>
+                                <KeyBinding Key="Return" Command="{Binding StartCommand}" />
+                            </TextBox.InputBindings>
+                        </TextBox>
+
+                        <Button Grid.Column="2"
+                                Style="{StaticResource IconButton}"
+                                Command="{Binding BrowseCommand}"
+                                VerticalAlignment="Center"
+                                ToolTip="Browse running processes"
+                                AutomationProperties.Name="Browse running processes">
+                            <Path Width="16"
+                                  Height="16"
+                                  Stretch="None"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.5"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  Data="{StaticResource IconSearch}" />
+                        </Button>
+
+                        <Button Grid.Column="4"
+                                Style="{StaticResource IconButton}"
+                                Command="{Binding BrowseExecutableCommand}"
+                                VerticalAlignment="Center"
+                                ToolTip="Choose an executable file (.exe)"
+                                AutomationProperties.Name="Choose an executable file">
+                            <Path Width="16"
+                                  Height="16"
+                                  Stretch="None"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.4"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  Data="{StaticResource IconFolder}" />
+                        </Button>
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource HintText}"
+                               Margin="0,9,0,0"
+                               Text="Enter a process name or PID, or pick a running app or executable file." />
+
+                    <CheckBox Style="{StaticResource SwitchCheckBox}"
+                              Margin="0,12,0,0"
+                              Content="Wait for process to start"
+                              IsChecked="{Binding WaitForProcessStart}"
+                              IsEnabled="{Binding CanEditInputs}"
+                              ToolTip="Keep looking for this process name and attach automatically when it launches. Useful for games and repeated test runs." />
+
+                    <TextBlock Margin="0,8,0,0"
+                               FontFamily="{DynamicResource UiFont}"
+                               FontSize="11"
+                               Foreground="{DynamicResource DangerBrush}"
+                               TextWrapping="Wrap"
+                               Text="{Binding ValidationError}"
+                               Visibility="{Binding HasValidationError, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Detection -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionLabel}" Text="DETECTION" />
+
+                    <TextBlock Style="{StaticResource FieldLabel}"
+                               Margin="0,12,0,6"
+                               Text="Close after" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox Style="{StaticResource InputTextBox}"
+                                 MaxLength="3"
+                                 Text="{Binding TimeoutText, UpdateSourceTrigger=PropertyChanged}"
+                                 IsEnabled="{Binding CanEditInputs}" />
+
+                        <TextBlock Grid.Column="1"
+                                   Margin="10,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontFamily="{DynamicResource UiFont}"
+                                   FontSize="11.5"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Text="seconds without responding" />
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource HintText}"
+                               Margin="0,9,0,0"
+                               Text="The process is closed only after this long without responding. Windows has no hang notification, so the window is probed once per second. Range: 1–300 seconds." />
+
+                    <Border Style="{StaticResource Divider}" Margin="0,14,0,0" />
+
+                    <CheckBox Style="{StaticResource SwitchCheckBox}"
+                              Margin="0,12,0,0"
+                              Content="Restart after kill"
+                              IsChecked="{Binding RestartAfterKill}"
+                              IsEnabled="{Binding CanEditInputs}"
+                              ToolTip="Reopens the executable after terminating it. Command-line arguments are not restored." />
+
+                    <CheckBox Style="{StaticResource SwitchCheckBox}"
+                              Margin="0,10,0,0"
+                              Content="Show notifications"
+                              IsChecked="{Binding ShowNotifications}"
+                              ToolTip="Show a toast when a process is terminated or monitoring needs attention." />
+
+                    <CheckBox Style="{StaticResource SwitchCheckBox}"
+                              Margin="0,10,0,0"
+                              Content="Keep running in tray on close"
+                              IsChecked="{Binding CloseToTray}"
+                              ToolTip="Hide to the tray instead of exiting when the window is closed." />
+                </StackPanel>
+            </Border>
+
+            <!-- Primary action -->
+            <Grid Height="42" Margin="0,16,0,0">
+                <Button Style="{StaticResource PrimaryButton}"
+                        Command="{Binding StartCommand}"
+                        AutomationProperties.Name="Start monitoring"
+                        Visibility="{Binding IsMonitoring, Converter={StaticResource InverseBoolToVisibility}}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Width="12"
+                              Height="12"
+                              Margin="0,0,8,0"
+                              VerticalAlignment="Center"
+                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              Data="{StaticResource IconPlay}" />
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                   Text="Start monitoring" />
+                    </StackPanel>
+                </Button>
+
+                <Button Style="{StaticResource SecondaryButton}"
+                        Command="{Binding StopCommand}"
+                        AutomationProperties.Name="Stop monitoring"
+                        Visibility="{Binding IsMonitoring, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Width="12"
+                              Height="12"
+                              Margin="0,0,8,0"
+                              VerticalAlignment="Center"
+                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              Data="{StaticResource IconStop}" />
+                        <TextBlock VerticalAlignment="Center"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                   Text="Stop monitoring" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <TextBlock Style="{StaticResource HintText}"
+                       Margin="0,9,0,0"
+                       TextAlignment="Center"
+                       Text="Responsiveness is read from the process's visible windows." />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

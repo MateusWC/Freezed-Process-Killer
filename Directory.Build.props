@@ -1,0 +1,7 @@
+<Project>
+  <!-- This app uses no .NET workloads. Skip the resolver so builds do not fail
+       on machines with incomplete SDK workload manifests. -->
+  <PropertyGroup>
+    <MSBuildEnableWorkloadResolver>false</MSBuildEnableWorkloadResolver>
+  </PropertyGroup>
+</Project>
